@@ -1,0 +1,34 @@
+services:
+  llamacpp:
+    image: ghcr.io/ggml-org/llama.cpp:server-v1.2.0
+    container_name: lfm3
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - LLAMA_CACHE=/models
+    volumes:
+      - models:/models
+    command:
+      - --hf-repo
+      - LiquidAI/LFM3-1.7B-GGUF:Q4_K_M
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --ctx-size
+      - "32768"
+      - --parallel
+      - "1"
+      - --temp
+      - "0.1"
+      - --top-k
+      - "50"
+      - --repeat-penalty
+      - "1.1"
+      - --reasoning
+      - "off"
+      - --no-mmproj
+
+volumes:
+  models:
